@@ -1146,8 +1146,9 @@ window.__BOARD_PACK__ = {"v":1,"savedAt":null,"source":"builtin","files":{"f25":
       managerTrend.push({ name: sheet.name, months: s.months });
     });
 
-    function jinyuMonth(rows, year, keyword) {
-      return MONTHS.map(function (m) {
+    function jinyuMonth(rows, windows, keyword) {
+      return MONTHS.map(function (m, i) {
+        var year = windows[i].y;
         var amt = 0;
         detRowsIn(rows, [{ y: year, m: m }]).forEach(function (p) {
           if (String(p[1]['客户'] || '').indexOf(keyword) >= 0) amt += moneyPre(p[1]);
@@ -1164,8 +1165,8 @@ window.__BOARD_PACK__ = {"v":1,"savedAt":null,"source":"builtin","files":{"f25":
       months: MONTHS,
       key: KEY_CUST,
       fullName: keyFull,
-      y25: jinyuMonth(d25, WIN25[0].y, KEY_CUST),
-      y26: jinyuMonth(d26, WIN26[0].y, KEY_CUST)
+      y25: jinyuMonth(d25, WIN25, KEY_CUST),
+      y26: jinyuMonth(d26, WIN26, KEY_CUST)
     };
     var jy26 = jinyu.y26.reduce(function (a, b) { return a + b; }, 0);
     var jy25 = jinyu.y25.reduce(function (a, b) { return a + b; }, 0);
